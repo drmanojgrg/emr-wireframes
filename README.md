@@ -1,8 +1,29 @@
 # EMR Wireframes
 
-Vendor-neutral, clickable wireframes of hospital EHR workflows. Each screen names who uses it, when, and how it is measured, so two builds of the same task can be compared head to head and the better one shared.
+## Mission
 
-Part of the **Build Once** project: hospitals on any EHR should not each pay to design the same workflow from scratch.
+**Build each hospital workflow once, test it in the open, and share the best version with every hospital, on any EHR.**
+
+### The problem
+
+American hospitals now run on a few EHR platforms; one vendor alone serves 43.7% of acute care hospitals and 56.9% of their beds ([KLAS 2026, via Becker's](https://www.beckershospitalreview.com/healthcare-information-technology/ehrs/epic-up-by-77-hospitals-8-things-to-know/)). Yet each hospital still designs its own admission, discharge and status-review workflows, often with paid consultants, and the results are rarely compared or shared. Federal incentives paid $34.7 billion for hospitals and clinicians to adopt certified records ([Healthcare Innovation](https://www.hcinnovationgroup.com/policy-value-based-care/news/13027074/report-meaningful-use-payments-total-347-billion)), but certification tested sample workflows and left each organization to build its own ([HHS](https://www.hhs.gov/guidance/document/24-question-03-11-024-1)).
+
+### What we do
+
+Publish clickable, vendor-neutral wireframes of real clinical workflows. Each screen names who uses it, when, and how it is measured, so two builds of the same task can be compared head to head and the better one shared.
+
+### Principles
+
+1. **Test head to head.** Two builds of the same task, measured the same way: minutes, clicks, errors, usability.
+2. **Make the winner the standard.** The build that wins becomes the starting point, the way evidence becomes a guideline.
+3. **Keep it visible.** Every screen shows its steps and its numbers; what broke and how it was fixed is shared.
+4. **Keep it open to challenge.** Anyone can submit a better build. A standard no one can challenge locks in its flaws.
+
+### Who it's for
+
+Hospitalists, physician advisors, nurses, case managers, pharmacists and informatics teams, and especially community and rural hospitals without large build teams.
+
+Part of the **Build Once** project.
 
 ## What's here
 

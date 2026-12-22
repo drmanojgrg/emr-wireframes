@@ -13,7 +13,7 @@
 .mast .tag{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:12px 12px 8px}
 .mast h1{font-size:clamp(34px,5vw,52px)}
 .mast p{margin:8px 0 0;color:var(--mute);max-width:64ch;font-size:17px}
-.set{display:flex;flex-direction:column;gap:12px}
+.set,.mission{display:flex;flex-direction:column;gap:12px}
 .set h2{font-family:var(--serif);font-weight:600;font-size:26px}
 .wanted{display:flex;flex-wrap:wrap;gap:8px}
 .wanted span{border:1px dashed var(--line);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:14px}
@@ -32,6 +32,25 @@ input[type=search]{min-height:44px;width:min(100%,420px);padding:0 14px;border-r
 </header>
 
 <main class="page">
+  <section class="mission" aria-labelledby="mission-h">
+    <div class="panel edge-red">
+      <span class="label">Mission</span>
+      <h2 id="mission-h" class="big" style="font-size:clamp(24px,3vw,32px);margin-top:4px">Build each hospital workflow once, test it in the open, and share the best version with every hospital, on any EHR.</h2>
+    </div>
+    <div class="grid">
+      <div class="panel"><h2>The problem</h2><p>Hospitals running the same software still design admission, discharge and status-review workflows from scratch, one hospital at a time, often with paid consultants. The results are rarely compared or shared, so every hospital pays again and finds the same mistakes on its own.</p></div>
+      <div class="panel"><h2>What we do</h2><p>Publish clickable, vendor-neutral wireframes of real clinical workflows. Each screen names its owner, its target time and how it is measured, so two builds of the same task can be compared fairly.</p></div>
+      <div class="panel"><h2>Who it's for</h2><p>Hospitalists, physician advisors, nurses, case managers, pharmacists and informatics teams, and especially community and rural hospitals without large build teams.</p></div>
+    </div>
+    <div class="steps">
+      <div class="red"><span class="t">Test head to head</span><span class="d">Two builds of the same task, measured the same way: minutes, clicks, errors, usability.</span></div>
+      <div><span class="t">Make the winner the standard</span><span class="d">The build that wins becomes the starting point, the way evidence becomes a guideline.</span></div>
+      <div><span class="t">Keep it visible</span><span class="d">Every screen shows its steps and its numbers. What broke, and how it was fixed, is shared.</span></div>
+      <div><span class="t">Keep it open to challenge</span><span class="d">Anyone can submit a better build. A standard no one can challenge locks in its flaws.</span></div>
+    </div>
+  </section>
+
+  <h2 style="font-family:var(--serif);font-weight:600;font-size:30px;margin-top:12px">The wireframes</h2>
   <input id="q" type="search" placeholder="Search screens" aria-label="Search screens">
   <div id="sets" class="set"></div>
 
