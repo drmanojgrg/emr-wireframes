@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Discharge readiness</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<style>.bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}</style>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 5 of 7</span><span>Discharge readiness · Sample patient, 78, pneumonia</span></div>
+  <nav><a href="04-care-team-board.html">← Care team board</a><a href="00-process-map.html">Process map</a><a href="06-sign-on-phone.html">Next: sign on phone →</a></nav>
+</div>
+<main class="page">
+  <div class="head">
+    <div><h1>Everyone ticks their part; the doctor is told when it's done</h1><p class="sample" style="margin:6px 0 0">Opens 24 hours before the expected discharge date. Tick items to try it.</p></div>
+    <div class="panel" style="min-width:220px"><span class="label">Ready</span><div class="big" id="count">6 of 12</div><div class="bar"><i id="fill" style="width:50%"></i></div></div>
+  </div>
+  <div class="grid" id="list">
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px"><h2>Nurse</h2>
+      <label class="check"><input type="checkbox" checked>Walking oxygen saturation documented</label>
+      <label class="check"><input type="checkbox">Teaching done: inhaler, warning signs</label>
+      <label class="check"><input type="checkbox" checked>IV line removed</label></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px"><h2>Pharmacist</h2>
+      <label class="check"><input type="checkbox" checked>Medication reconciliation complete</label>
+      <label class="check"><input type="checkbox">New medicines explained to patient</label>
+      <label class="check"><input type="checkbox">Prescriptions sent to chosen pharmacy</label></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px"><h2>Case manager</h2>
+      <label class="check"><input type="checkbox" checked>Follow-up visit booked within 7 days</label>
+      <label class="check"><input type="checkbox" checked>Home services arranged</label>
+      <label class="check"><input type="checkbox">Ride home confirmed</label>
+      <label class="check"><input type="checkbox">Medicare discharge notice given</label></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:8px"><h2>Physician</h2>
+      <label class="check"><input type="checkbox" checked>Discharge summary drafted</label>
+      <label class="check"><input type="checkbox">Owner named for pending results</label></div>
+  </div>
+  <div class="panel head" aria-live="polite"><span id="msg">6 items left. The attending is messaged automatically when the last one is ticked.</span><a class="btn primary" id="go" href="06-sign-on-phone.html" hidden>See the physician's phone</a></div>
+</main>
+<script>
+{
+  const boxes = [...document.querySelectorAll('#list input')];
+  const update = () => {
+    const n = boxes.filter(b => b.checked).length, t = boxes.length, all = n === t;
+    document.getElementById('count').textContent = n + ' of ' + t;
+    const f = document.getElementById('fill'); f.style.width = Math.round(n / t * 100) + '%'; f.style.background = all ? 'var(--blue)' : 'var(--red)';
+    document.getElementById('msg').textContent = all ? 'All items done. The attending has been sent a message to sign.' : (t - n) + ' items left. The attending is messaged automatically when the last one is ticked.';
+    document.getElementById('go').hidden = !all;
+  };
+  boxes.forEach(b => b.addEventListener('change', update));
+  update();
+}
+</script>
+</body>
+</html>

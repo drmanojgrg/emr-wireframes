@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Admission order and status</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 2 of 7</span><span>Admission order · Sample patient, 78, pneumonia</span></div>
+  <nav><a href="01-ed-handoff.html">← ED handoff</a><a href="00-process-map.html">Process map</a><a href="03-advisor-queue.html">Next: advisor queue →</a></nav>
+</div>
+<main class="page">
+  <div class="cols">
+    <div class="main">
+      <h1>Admit: three questions set the status</h1>
+      <div class="grid">
+        <div class="panel"><span class="label">Admit to</span>Medicine, hospitalist team B</div>
+        <div class="panel"><span class="label">Level of care</span>Medical-surgical floor</div>
+        <div class="panel"><span class="label">Expected discharge date</span>Day 3 · shown to the whole team</div>
+      </div>
+      <div class="panel">
+        <h2>1. How long do you expect medically necessary hospital care to last?</h2>
+        <div class="row" id="stay" style="margin-top:10px">
+          <button class="btn on" type="button" data-v="two" aria-pressed="true">Two midnights or more</button>
+          <button class="btn" type="button" data-v="less" aria-pressed="false">Less than two midnights</button>
+          <button class="btn" type="button" data-v="unsure" aria-pressed="false">Not sure yet</button>
+        </div>
+      </div>
+      <div class="panel">
+        <label for="why"><h2>2. Why does this patient need hospital care?</h2></label>
+        <input id="why" type="text" style="margin-top:10px" value="Hypoxia needing supplemental oxygen and IV antibiotics">
+      </div>
+      <div class="panel">
+        <h2>3. What is the plan?</h2>
+        <div class="row" style="margin-top:8px">
+          <label class="row"><input type="checkbox" checked style="width:20px;height:20px">IV antibiotics</label>
+          <label class="row"><input type="checkbox" checked style="width:20px;height:20px">Oxygen wean</label>
+          <label class="row"><input type="checkbox" checked style="width:20px;height:20px">PT evaluation</label>
+          <label class="row"><input type="checkbox" style="width:20px;height:20px">Telemetry</label>
+        </div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel edge-blue" id="result" aria-live="polite"><span class="label">Suggested status</span><div class="big" id="rTitle">Inpatient</div><p id="rText">Expected stay and reason are documented. Not flagged; no advisor review needed.</p></div>
+      <div class="panel"><h2>Sends to the advisor queue when</h2><ul><li>Expected stay is under two midnights or unsure</li><li>The reason for hospital care is blank</li><li>The payer requires review at admission</li></ul></div>
+      <div class="panel"><h2>Starts automatically</h2><ul><li>Medicare notices assigned to case management</li><li>Expected discharge date posted to the care team board</li></ul></div>
+      <a class="btn primary" href="03-advisor-queue.html">Sign admission order</a>
+    </aside>
+  </div>
+</main>
+<script>
+{
+  const btns = [...document.querySelectorAll('#stay .btn')];
+  const why = document.getElementById('why');
+  const update = () => {
+    const v = btns.find(b => b.classList.contains('on')).dataset.v;
+    const flagged = v !== 'two' || !why.value.trim();
+    const r = document.getElementById('result');
+    r.className = 'panel ' + (flagged ? 'edge-red' : 'edge-blue');
+    document.getElementById('rTitle').textContent = flagged ? 'Flagged for review' : 'Inpatient';
+    document.getElementById('rText').textContent = flagged
+      ? 'Goes to the physician advisor queue for a same-day review. The order can still be signed.'
+      : 'Expected stay and reason are documented. Not flagged; no advisor review needed.';
+  };
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    update();
+  }));
+  why.addEventListener('input', update);
+}
+</script>
+</body>
+</html>

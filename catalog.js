@@ -1,0 +1,32 @@
+// The list of wireframes shown on the home page.
+// To add one: copy templates/blank.html into wireframes/<set>/, then add an entry here.
+window.CATALOG = [
+  {
+    set: "Admission to discharge",
+    area: "Inpatient flow",
+    folder: "wireframes/admission-discharge/",
+    summary: "Seven screens from the ED call to the follow-up call, each with one owner and one target time.",
+    screens: [
+      { file: "00-process-map.html", title: "Process map", who: "Whole team" },
+      { file: "01-ed-handoff.html", title: "ED handoff", who: "ED physician, hospitalist" },
+      { file: "02-admission-order.html", title: "Admission order and status", who: "Admitting hospitalist" },
+      { file: "03-advisor-queue.html", title: "Physician advisor queue", who: "Physician advisor" },
+      { file: "04-care-team-board.html", title: "Care team board", who: "Hospitalist, nurse, case manager" },
+      { file: "05-discharge-readiness.html", title: "Discharge readiness", who: "Whole team" },
+      { file: "06-sign-on-phone.html", title: "Sign discharge on phone", who: "Attending" },
+      { file: "07-after-discharge.html", title: "After discharge", who: "Transitions nurse, primary care" }
+    ]
+  }
+];
+
+// Areas we plan to cover next. Shown on the home page as open slots.
+window.WANTED = [
+  "Observation unit flow",
+  "Sepsis recognition and bundle",
+  "Medication reconciliation",
+  "Inpatient consult request",
+  "Rapid response call",
+  "Payer denial and peer-to-peer",
+  "Code status and goals of care",
+  "Inter-facility transfer"
+];

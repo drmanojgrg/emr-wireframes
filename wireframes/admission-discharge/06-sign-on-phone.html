@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Sign discharge on phone</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 6 of 7</span><span>Phone screen</span></div>
+  <nav><a href="05-discharge-readiness.html">← Checklist</a><a href="00-process-map.html">Process map</a><a href="07-after-discharge.html">Next: after discharge →</a></nav>
+</div>
+<main class="page">
+  <div class="phone">
+    <div id="before" style="display:flex;flex-direction:column;gap:14px;flex-grow:1">
+      <div><span style="font-size:13px;color:var(--blue);font-weight:600">Ready to discharge · Day 3 · Sample patient</span><h1 style="font-size:30px;margin-top:4px">4 West 15 · pneumonia</h1></div>
+      <div class="panel note">All 12 checklist items done by nurse, pharmacist and case manager.</div>
+      <div class="panel list">
+        <div style="flex-direction:column;gap:2px;border-top:0"><span class="label">Going to</span>Home with visiting nurse and PT</div>
+        <div style="flex-direction:column;gap:2px"><span class="label">Medicine changes</span>New: oral antibiotic to finish the course. Stopped: none</div>
+        <div style="flex-direction:column;gap:2px"><span class="label">Follow-up</span>Primary care visit booked within 7 days</div>
+        <div style="flex-direction:column;gap:2px"><span class="label">Pending results</span>Blood cultures, owner: primary care</div>
+      </div>
+      <button class="btn" type="button">Read full discharge summary</button>
+      <div style="flex-grow:1"></div>
+      <button class="btn primary" type="button" id="sign" style="min-height:56px;font-size:18px">Sign discharge order</button>
+      <p class="sample" style="margin:0;text-align:center">Signing needs face or fingerprint confirmation.</p>
+    </div>
+    <div id="after" hidden style="text-align:center;margin:auto 0">
+      <div class="big" style="font-size:34px">Signed</div>
+      <p style="color:var(--soft)">The nurse and case manager were notified. The after-visit summary is printing at the nursing station, and the follow-up call is scheduled.</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="07-after-discharge.html">After discharge →</a><button class="btn" type="button" id="undo">Undo for demo</button></div>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const show = s => { document.getElementById('before').hidden = s; document.getElementById('before').style.display = s ? 'none' : 'flex'; document.getElementById('after').hidden = !s; };
+  document.getElementById('sign').addEventListener('click', () => show(true));
+  document.getElementById('undo').addEventListener('click', () => show(false));
+}
+</script>
+</body>
+</html>

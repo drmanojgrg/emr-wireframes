@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMR Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/wireframe.css">
+<style>
+.mast{border-bottom:3px solid var(--ink)}
+.mast .page{flex-direction:row;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.mast .tag{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:12px 12px 8px}
+.mast h1{font-size:clamp(34px,5vw,52px)}
+.mast p{margin:8px 0 0;color:var(--mute);max-width:64ch;font-size:17px}
+.set{display:flex;flex-direction:column;gap:12px}
+.set h2{font-family:var(--serif);font-weight:600;font-size:26px}
+.wanted{display:flex;flex-wrap:wrap;gap:8px}
+.wanted span{border:1px dashed var(--line);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:14px}
+input[type=search]{min-height:44px;width:min(100%,420px);padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="page">
+    <div class="tag">Open</div>
+    <div>
+      <h1>EMR Wireframes</h1>
+      <p>Vendor-neutral wireframes of hospital EHR workflows. Click through them, copy them, test them head to head, and build them on any EHR.</p>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <input id="q" type="search" placeholder="Search screens" aria-label="Search screens">
+  <div id="sets" class="set"></div>
+
+  <section class="set" aria-labelledby="wanted-h">
+    <h2 id="wanted-h">Wanted next</h2>
+    <p class="sample" style="margin:0">Areas with no wireframe yet. See CONTRIBUTING.md to add one.</p>
+    <div class="wanted" id="wanted"></div>
+  </section>
+
+  <section class="panel note">
+    <h2>Rules for every wireframe</h2>
+    <ul>
+      <li>No patient information. Sample patients are made up and labeled.</li>
+      <li>No vendor screenshots, logos or copied screen designs.</li>
+      <li>Every screen names its owner, its target time and how it is measured.</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">A physician-led project. Not affiliated with any EHR vendor or hospital.</footer>
+
+<script src="catalog.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const draw = () => {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    document.getElementById('sets').innerHTML = (window.CATALOG || []).map(set => {
+      const screens = set.screens.filter(s => !q || (s.title + ' ' + s.who + ' ' + set.set).toLowerCase().includes(q));
+      if (!screens.length) return '';
+      return `<section class="set"><div><h2>${esc(set.set)}</h2><p class="sample" style="margin:4px 0 0">${esc(set.area)} · ${esc(set.summary)}</p></div>
+        <div class="steps">${screens.map((s, i) => `<a href="${esc(set.folder + s.file)}"${i === 0 ? ' class="red"' : ''}><span class="n">${esc(s.file.slice(0, 2))}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(s.who)}</span></a>`).join('')}</div></section>`;
+    }).join('') || '<p class="sample">No screens match.</p>';
+  };
+  document.getElementById('wanted').innerHTML = (window.WANTED || []).map(w => `<span>${esc(w)}</span>`).join('');
+  document.getElementById('q').addEventListener('input', draw);
+  draw();
+}
+</script>
+</body>
+</html>

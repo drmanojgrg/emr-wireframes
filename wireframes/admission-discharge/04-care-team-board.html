@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Care team board</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 4 of 7</span><span>Care team board · Sample patient, 78, pneumonia</span></div>
+  <nav><a href="03-advisor-queue.html">← Advisor queue</a><a href="00-process-map.html">Process map</a><a href="05-discharge-readiness.html">Next: discharge readiness →</a></nav>
+</div>
+<main class="page">
+  <div class="head">
+    <h1>Whole team, one screen, one date</h1>
+    <div class="row"><div class="panel"><span class="label">Hospital day</span><div class="big">2 of 3</div></div><div class="panel edge-red"><span class="label">Expected discharge</span><div class="big">Tomorrow</div></div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))">
+    <div class="panel"><span class="label">Attending</span><b>Hospitalist, team B</b><button class="btn" type="button" style="width:100%;margin-top:8px">Message</button></div>
+    <div class="panel"><span class="label">Nurse</span><b>Day shift RN</b><button class="btn" type="button" style="width:100%;margin-top:8px">Message</button></div>
+    <div class="panel"><span class="label">Case manager</span><b>Floor 4 West</b><button class="btn" type="button" style="width:100%;margin-top:8px">Message</button></div>
+    <div class="panel"><span class="label">Pharmacist</span><b>Unit pharmacist</b><button class="btn" type="button" style="width:100%;margin-top:8px">Message</button></div>
+    <div class="panel"><span class="label">Physical therapy</span><b>PT on call</b><button class="btn" type="button" style="width:100%;margin-top:8px">Message</button></div>
+    <div class="panel"><span class="label">Family</span><b>Daughter</b><button class="btn" type="button" style="width:100%;margin-top:8px">Call</button></div>
+  </div>
+  <div class="cols">
+    <div class="main panel list">
+      <h2>Today's tasks</h2>
+      <div><span>Wean oxygen, check walking saturation</span><span><span class="sample">Nurse</span> <b style="color:var(--red)">In progress</b></span></div>
+      <div><span>Switch to oral antibiotics</span><span><span class="sample">Attending</span> <b style="color:var(--blue)">Done</b></span></div>
+      <div><span>PT evaluation</span><span><span class="sample">PT</span> <b style="color:var(--red)">Due 2 p.m.</b></span></div>
+      <div><span>Medication reconciliation</span><span><span class="sample">Pharmacist</span> <b style="color:var(--red)">Started</b></span></div>
+      <div><span>Follow-up appointment with PCP</span><span><span class="sample">Case manager</span> <b style="color:var(--blue)">Booked</b></span></div>
+    </div>
+    <aside class="side">
+      <div class="panel flag"><h2>What stands between today and discharge</h2><ul><li>Off oxygen for 24 hours (now on 1 L)</li><li>PT decision: home with services or rehab</li><li>Daughter to confirm she can stay the first night</li></ul></div>
+      <div class="panel"><h2>Team chat</h2><p><b>Nurse:</b> Sat 93% on 1 L since 6 a.m., walking to the bathroom.</p><p><b>Case manager:</b> Home services referral ready if PT agrees.</p></div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

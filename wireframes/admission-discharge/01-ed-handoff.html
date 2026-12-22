@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · ED handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 1 of 7</span><span>Hospitalist inbox · Admission requests</span></div>
+  <nav><a href="00-process-map.html">Process map</a><a href="02-admission-order.html">Next: admission order →</a></nav>
+</div>
+<main class="page">
+  <div class="cols">
+    <div class="main">
+      <div class="head"><h1>Admission request from the ED</h1><span style="color:var(--red);font-weight:600">Waiting 12 min</span></div>
+      <p class="sample" style="margin:0">Sample patient, not real data</p>
+      <div class="grid">
+        <div class="panel"><span class="label">Patient</span>78-year-old, lives alone, walks with a cane</div>
+        <div class="panel"><span class="label">Working diagnosis</span>Community-acquired pneumonia with hypoxia</div>
+        <div class="panel"><span class="label">Key findings</span>O₂ sat 88% on room air, 94% on 2 L; WBC 15.2; lactate 1.4</div>
+        <div class="panel"><span class="label">Given in the ED</span>Ceftriaxone and azithromycin, 1 L fluids</div>
+        <div class="panel"><span class="label">Code status</span>Full code, confirmed with patient</div>
+        <div class="panel"><span class="label">Family contact</span>Daughter, listed in chart</div>
+      </div>
+      <div class="panel note"><span class="label">ED asks</span>Admit to medicine. Expect at least two nights for IV antibiotics and oxygen wean.</div>
+      <div class="row">
+        <a class="btn primary" href="02-admission-order.html">Accept and start admission</a>
+        <button class="btn" type="button">Ask the ED a question</button>
+        <button class="btn" type="button">Suggest another service</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel"><h2>Why this screen</h2><ul><li>Structured request replaces the phone call; nothing is retold twice.</li><li>Accepting opens the admission order with these fields filled.</li><li>A question goes to the ED physician by secure chat and stays on the request.</li></ul></div>
+      <div class="panel"><h2>Measure</h2><p>Minutes from request to accept. Proposed target: 30.</p></div>
+      <div class="panel list"><h2>Queue</h2><div><span>Bed 14 · chest pain</span><span class="sample">4 min</span></div><div><span>Bed 22 · fall, hip pain</span><span class="sample">19 min</span></div><div><span>Bed 9 · GI bleed</span><span class="sample">27 min</span></div></div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
