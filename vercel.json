@@ -1,0 +1,15 @@
+{
+  "buildCommand": "sh build-site.sh",
+  "outputDirectory": "site",
+  "installCommand": "",
+  "framework": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}

@@ -269,7 +269,7 @@ function drawWireframes() {
     return `<div><h3 style="font-size:20px">${esc(set.set)}</h3><p class="sample" style="margin:4px 0 10px">${esc(set.area)} · ${esc(set.summary)}</p><div class="steps">${sc.map((s, i) => `<a href="${esc(set.folder + s.file)}"${i === 0 ? ' class="red"' : ""}><span class="n">${esc(s.file.slice(0, 2))}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(s.who)}</span></a>`).join("")}</div></div>`;
   }).join("") || `<p class="sample">No screens match.</p>`;
 }
-$("apps").innerHTML = (window.APPS || []).map(a => `<div class="panel edge-blue"><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><p class="sample">Folder: <code>${esc(a.folder)}</code> · <a href="${esc(a.folder + "RUNNING.md")}">How to run it</a></p></div>`).join("");
+$("apps").innerHTML = (window.APPS || []).map(a => `<div class="panel edge-blue"><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><p class="sample">Folder: <code>${esc(a.folder)}</code> · <a href="https://github.com/drmanojgrg/emr-wireframes/blob/main/${esc(a.folder)}RUNNING.md">How to run it (on GitHub)</a></p></div>`).join("");
 $("wanted").innerHTML = (window.WANTED || []).map(w => `<span>${esc(w)}</span>`).join("");
 
 function entry() {

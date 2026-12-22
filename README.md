@@ -45,6 +45,16 @@ More workflows are listed as "Wanted next" on the home page.
 - **On your computer:** download the repository and open `index.html` in a browser. No build step and no server needed.
 - **Online:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main`, folder `/`). Pages for a private repository needs a paid GitHub plan; on a free plan, make the repository public first.
 
+## Deploy to Vercel
+
+The repository is set up for Vercel. `vercel.json` runs `build-site.sh`, which copies only the wireframe pages into `site/`. The `apps/` folder (the original UR/PA app source) is **not** deployed. Every page is sent with a `noindex` header so search engines leave it alone.
+
+1. Sign in at vercel.com with GitHub, choose **Add New → Project**, and import `drmanojgrg/emr-wireframes`.
+2. Leave the framework as **Other**; Vercel reads the build settings from `vercel.json`. Click **Deploy**.
+3. In the project, open **Settings → Deployment Protection**, turn on **Vercel Authentication**, and choose **All Deployments** so only people you allow can open the site.
+
+After that, every push to `main` redeploys automatically.
+
 ## Layout
 
 ```
