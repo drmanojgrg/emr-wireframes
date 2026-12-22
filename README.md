@@ -29,6 +29,7 @@ Part of the **Build Once** project.
 
 | Workflow | Screens | Start |
 | --- | --- | --- |
+| UR/PA physician advisor | Morning admission review, status review, physician advisor day, peer-to-peer, appeals, handoff and metrics | `wireframes/urpa/00-process-map.html` |
 | Admission to discharge | ED handoff, admission order and status, physician advisor queue, care team board, discharge readiness, sign on phone, after discharge | `wireframes/admission-discharge/00-process-map.html` |
 
 More workflows are listed as "Wanted next" on the home page.
@@ -48,7 +49,10 @@ More workflows are listed as "Wanted next" on the home page.
 
 ```
 index.html          Home page: the catalog of wireframes
-catalog.js          The list the home page shows. Add new screens here
+catalog.js          The list of wireframe screens the home page shows
+workflows.js        Library entries (steps and measures) for Library and Head to head
+data/sample-data.js The ONE source of sample patients, cases and numbers for every screen
+kit/sample.js       Fills sample data into a page (data-s="patients.pna.bed")
 kit/wireframe.css   Shared look: panels, buttons, checklists, tables, phone frame
 templates/blank.html  Starting point for a new screen
 wireframes/<workflow>/  One folder per workflow, one HTML file per screen
@@ -56,7 +60,7 @@ wireframes/<workflow>/  One folder per workflow, one HTML file per screen
 
 ## Ground rules
 
-1. **No patient information.** Sample patients are made up and labeled "Sample".
+1. **No patient information.** Sample patients are made up, labeled "Sample", and live only in `data/sample-data.js`. Never type a patient detail into a screen; read it from that file.
 2. **No vendor material.** No screenshots, logos, icons or copied screen designs from any EHR vendor. Describe the workflow, not a product.
 3. **Every screen states its owner, target time and measure.**
 4. Target times are proposals for discussion, not clinical standards.

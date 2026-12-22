@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Morning admission review</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 1 of 6</span><span>UR worklist · New admissions since yesterday</span></div>
+  <nav><a href="00-process-map.html">Process map</a><a href="02-status-review.html">Next: status review →</a></nav>
+</div>
+<main class="page">
+  <div class="head"><h1>Screen every new admission; questionable status first</h1><span class="sample" data-s="notice"></span></div>
+  <div class="grid">
+    <div class="panel edge-red"><span class="label">Possible wrong status</span><div class="big" data-s="urCounts.flagged"></div></div>
+    <div class="panel"><span class="label">New admissions</span><div class="big" data-s="urCounts.newAdmissions"></div></div>
+    <div class="panel"><span class="label">Continued stay due</span><div class="big" data-s="urCounts.continuedStay"></div></div>
+    <div class="panel"><span class="label">Reviewed so far</span><div class="big" data-s="urCounts.reviewed"></div></div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Bed</th><th scope="col">Status</th><th scope="col">Reason for admission</th><th scope="col">Flag</th><th scope="col">Payer</th><th scope="col">Action</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="cols">
+    <div class="main panel"><h2>Sort order</h2><ul><li>Possible wrong status first, because it can still be fixed before discharge</li><li>Then continued stays due today, then everything else</li><li>Unclear cases go to the physician advisor with one click</li></ul></div>
+    <aside class="side panel"><h2>Measure</h2><p>Share of new admissions reviewed by noon. Target set locally.</p></aside>
+  </div>
+</main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  document.getElementById('rows').innerHTML = S.urWorklist.map(r => {
+    const p = S.pt(r.p);
+    return `<tr><th scope="row">${e(p.bed)}</th><td>${e(p.status)}</td><td>${e(p.dx)}</td><td><span class="pill ${e(r.level)}">${e(r.flag)}</span></td><td>${e(p.payer)}</td><td>${r.level === 'blue' ? '<span class="sample">No action</span>' : '<a href="02-status-review.html">Review</a>'}</td></tr>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

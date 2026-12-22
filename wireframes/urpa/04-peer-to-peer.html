@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Peer-to-peer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 4 of 6</span><span>Peer-to-peer · Payer denials</span></div>
+  <nav><a href="03-pa-day.html">← Advisor day</a><a href="00-process-map.html">Process map</a><a href="05-appeals.html">Next: appeals →</a></nav>
+</div>
+<main class="page">
+  <div class="head"><h1>Denial in, case summary ready, call held, outcome logged</h1><span class="sample" data-s="notice"></span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Bed</th><th scope="col">Diagnosis</th><th scope="col">Payer</th><th scope="col">Denial</th><th scope="col">Days</th><th scope="col">Call by</th><th scope="col">Outcome</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="cols">
+    <div class="main panel">
+      <h2>Case summary for the call: <span id="cs-bed"></span></h2>
+      <ul id="cs"></ul>
+      <h2 style="margin-top:14px">Log the outcome</h2>
+      <div class="row" id="out" style="margin-top:8px">
+        <button class="btn" type="button">Denial overturned</button>
+        <button class="btn" type="button">Partly overturned</button>
+        <button class="btn" type="button">Denial upheld</button>
+        <button class="btn" type="button">Call not completed</button>
+      </div>
+      <p class="sample" id="next" style="margin-top:10px">Pick an outcome to see the next step.</p>
+    </div>
+    <aside class="side">
+      <div class="panel flag"><h2>Before the call</h2><ul><li>Denial letter and reason in hand</li><li>Timeline of the stay in three lines</li><li>Criteria met, with the chart notes that show it</li><li>Call time logged against the payer deadline</li></ul></div>
+      <div class="panel"><h2>Measure</h2><p>Peer-to-peer overturn rate, and calls held before the payer deadline.</p></div>
+    </aside>
+  </div>
+</main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  document.getElementById('rows').innerHTML = S.denials.map(d => {
+    const p = S.pt(d.p);
+    return `<tr><th scope="row">${e(p.bed)}</th><td>${e(p.dx)}</td><td>${e(p.payer)}</td><td>${e(d.type)}</td><td>${e(d.days)}</td><td>${e(d.deadline)}</td><td>${d.outcome ? `<span class="pill blue">${e(d.outcome)}</span>` : '<span class="pill red">Call pending</span>'}</td></tr>`;
+  }).join('');
+  const d = S.denials.find(x => !x.outcome), p = S.pt(d.p);
+  document.getElementById('cs-bed').textContent = `${p.bed}, ${p.short}`;
+  document.getElementById('cs').innerHTML = [`${p.age}-year-old · ${p.dx}`, `Payer: ${p.payer}. ${d.type}, ${d.days} days`, `Call with the ${d.payerRep.toLowerCase()} by ${d.deadline.toLowerCase()}`].map(x => `<li>${e(x)}</li>`).join('');
+  const next = { 'Denial overturned': 'Close the denial; billing notified.', 'Partly overturned': 'Log approved and denied days; decide on a written appeal for the rest.', 'Denial upheld': 'Start a written appeal before the payer deadline.', 'Call not completed': 'Reschedule today and note why.' };
+  const b = [...document.querySelectorAll('#out .btn')];
+  b.forEach(x => x.addEventListener('click', () => { b.forEach(y => y.classList.toggle('on', y === x)); document.getElementById('next').innerHTML = `${e(next[x.textContent])}${x.textContent.includes('upheld') || x.textContent.includes('Partly') ? ' <a href="05-appeals.html">Go to appeals →</a>' : ''}`; }));
+}
+</script>
+</body>
+</html>

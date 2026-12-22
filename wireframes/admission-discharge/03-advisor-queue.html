@@ -6,6 +6,8 @@
 <title>3 · Physician advisor queue</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
 </head>
 <body>
 <div class="top">
@@ -13,26 +15,30 @@
   <nav><a href="02-admission-order.html">← Admission order</a><a href="00-process-map.html">Process map</a><a href="04-care-team-board.html">Next: care team board →</a></nav>
 </div>
 <main class="page">
-  <div class="head"><h1>Only flagged cases, reviewed the same day</h1><span class="sample">4 to review today · 31 not flagged · Sample data</span></div>
+  <div class="head"><h1>Only flagged cases, reviewed the same day</h1><span class="sample"><span data-s="advisorCounts.toReview"></span> to review today · <span data-s="advisorCounts.notFlagged"></span> not flagged · <span data-s="notice"></span></span></div>
   <div class="scroll">
     <table>
       <thead><tr><th scope="col">Bed</th><th scope="col">Reason for admission</th><th scope="col">Why flagged</th><th scope="col">Since admit</th><th scope="col">Recommendation</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">4 West 12</th><td>Syncope, telemetry for 24 hours</td><td>Expected stay under two midnights</td><td>3 h</td><td><span class="pill blue">Observation</span></td></tr>
-        <tr><th scope="row">5 East 3</th><td>Cellulitis, IV antibiotics</td><td>Unsure about length of stay</td><td>5 h</td><td><span class="sample">Not reviewed</span></td></tr>
-        <tr><th scope="row">4 West 20</th><td>COPD exacerbation</td><td>Reason for hospital care left blank</td><td>7 h</td><td><span class="pill red">Ask attending</span></td></tr>
-        <tr><th scope="row">3 North 8</th><td>Chest pain, rule out heart attack</td><td>Payer requires review at admission</td><td>1 h</td><td><span class="sample">Not reviewed</span></td></tr>
-      </tbody>
+      <tbody id="rows"></tbody>
     </table>
   </div>
   <div class="cols">
     <div class="main panel">
-      <h2>Review: 5 East 3 · cellulitis</h2>
-      <p>Admitting note: spreading leg redness, fever, failed oral antibiotics at home. Plan: IV antibiotics, leg elevation, reassess in 48 hours.</p>
+      <h2>Review: <span data-s="patients.cellulitis.bed"></span> · <span data-s="patients.cellulitis.short"></span></h2>
+      <p>Admitting note: <span data-s="patients.cellulitis.note"></span></p>
       <div class="row" style="margin-top:12px"><button class="btn on" type="button">Recommend inpatient</button><button class="btn" type="button">Recommend observation</button><button class="btn" type="button">Message the attending</button></div>
     </div>
     <aside class="side panel"><h2>Design rules</h2><ul><li>The attending decides the status; the advisor recommends.</li><li>Each recommendation writes a short note to the chart and to case management.</li><li>Measure: share of flagged cases reviewed the same day.</li></ul></aside>
   </div>
 </main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  document.getElementById('rows').innerHTML = S.advisorQueue.map(r => {
+    const p = S.pt(r.p);
+    return `<tr><th scope="row">${e(p.bed)}</th><td>${e(p.dx)}</td><td>${e(r.why)}</td><td>${e(r.since)}</td><td>${r.rec ? `<span class="pill ${e(r.level)}">${e(r.rec)}</span>` : '<span class="sample">Not reviewed</span>'}</td></tr>`;
+  }).join('');
+}
+</script>
 </body>
 </html>

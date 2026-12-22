@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Handoff and metrics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 6 of 6</span><span>End of day · Handoff and metrics</span></div>
+  <nav><a href="05-appeals.html">← Appeals</a><a href="00-process-map.html">Back to the process map</a></nav>
+</div>
+<main class="page">
+  <div class="head"><h1>Nothing open is lost overnight</h1><span class="sample" data-s="notice"></span></div>
+  <div class="grid">
+    <div class="panel"><span class="label">Reviewed by noon</span><div class="big" data-s="dayMetrics.reviewedByNoon"></div></div>
+    <div class="panel"><span class="label">Status changes</span><div class="big" data-s="dayMetrics.statusChanges"></div></div>
+    <div class="panel"><span class="label">Peer-to-peers held</span><div class="big" data-s="dayMetrics.p2pHeld"></div></div>
+    <div class="panel"><span class="label">Overturned</span><div class="big" data-s="dayMetrics.p2pOverturned"></div></div>
+    <div class="panel"><span class="label">Appeals sent</span><div class="big" data-s="dayMetrics.appealsSent"></div></div>
+    <div class="panel edge-red"><span class="label">Open handoffs</span><div class="big" data-s="dayMetrics.openHandoffs"></div></div>
+  </div>
+  <div class="cols">
+    <div class="main panel list" id="handoff"><h2>Handoff to the evening reviewer</h2></div>
+    <aside class="side panel"><h2>Design rules</h2><ul><li>The handoff list builds itself from open cases; nobody retypes it.</li><li>Each line says what is pending and the deadline.</li><li>Numbers are for the team, not for blaming one reviewer.</li></ul></aside>
+  </div>
+</main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  const lines = [
+    ...S.denials.filter(d => !d.outcome).map(d => [S.pt(d.p).bed, `Peer-to-peer pending: ${d.type}`, d.deadline]),
+    ...S.appeals.filter(a => /draft/i.test(a.status)).map(a => [S.pt(a.p).bed, 'Appeal letter to finish', `Due ${a.due}`]),
+    ...S.urWorklist.filter(r => r.level === 'red').slice(0, 1).map(r => [S.pt(r.p).bed, `Status question still open: ${r.flag}`, 'Tonight'])
+  ];
+  document.getElementById('handoff').insertAdjacentHTML('beforeend', lines.map(([b, w, d]) => `<div><span><b>${e(b)}</b> · ${e(w)}</span><span class="sample">${e(d)}</span></div>`).join(''));
+}
+</script>
+</body>
+</html>

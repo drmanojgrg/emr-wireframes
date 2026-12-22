@@ -3,96 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMR Wireframes</title>
+<title>Build Once · Open EMR workflows and wireframes</title>
+<meta name="description" content="Build Once is an open, vendor-neutral library of hospital EHR workflows and clickable wireframes, tested head to head and shared with every hospital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/wireframe.css">
 <style>
+section{scroll-margin-top:12px}
 .mast{border-bottom:3px solid var(--ink)}
-.mast .page{flex-direction:row;align-items:flex-start;gap:18px;flex-wrap:wrap}
-.mast .tag{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:12px 12px 8px}
-.mast h1{font-size:clamp(34px,5vw,52px)}
-.mast p{margin:8px 0 0;color:var(--mute);max-width:64ch;font-size:17px}
-.set,.mission{display:flex;flex-direction:column;gap:12px}
-.set h2{font-family:var(--serif);font-weight:600;font-size:26px}
+.mast .in{max-width:1280px;margin:0 auto;padding:0 24px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap}
+.brand{display:flex;gap:18px;align-items:flex-start}
+.brand .tag{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:14px 12px 9px}
+.brand>div:last-child{padding-top:14px}
+.brand h1{font-size:clamp(36px,6vw,56px)}
+.brand p{margin:6px 0 0;color:var(--mute);max-width:60ch;font-size:17px}
+.mast nav{display:flex;gap:4px;flex-wrap:wrap}
+.mast nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+.mast nav a:hover{background:var(--panel)}
+.sec-h{font-family:var(--serif);font-weight:600;font-size:30px}
+.band{background:var(--panel)}
+.band .panel{background:var(--bg)}
+.values{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.values div{border-left:3px solid var(--blue);padding:2px 0 2px 12px}
+.values b{display:block}
+.values span{color:var(--soft);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input[type=search],.bar select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0 12px}
+.bar input[type=search]{flex:1 1 240px}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:860px){.lib{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:10px}
+.card{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+.card[aria-current=true]{box-shadow:0 0 0 2px var(--blue) inset;border-color:var(--blue)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:19px;margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.pill.ex{background:transparent;border:1px dashed var(--mute);color:var(--mute);font-weight:500}
+.detail{border-top:3px solid var(--ink);padding-top:14px}
+.detail h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,32px);margin:6px 0 8px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{background:var(--panel);border-radius:8px;padding:10px 12px}
+.m b{display:block;font-family:var(--serif);font-size:24px}
+.m span{font-size:13px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+.pick label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.pick select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px}
+.vs{font-family:var(--serif);font-size:28px;color:var(--red);text-align:center}
+.br{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:4px 0;font-size:14px}
+.br .t{height:22px;background:var(--bg);border-radius:4px;overflow:hidden}
+.br .f{height:100%;background:var(--blue-deep)}
+.br.win .f{background:var(--red)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{border-left:4px solid var(--red);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px;font-weight:700}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:24px;color:var(--mute)}
+form.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){form.sub{grid-template-columns:minmax(0,1fr)}}
+form.sub label{display:grid;gap:4px;font-weight:600;font-size:14px}
+form.sub .full{grid-column:1/-1}
+form.sub textarea{min-height:120px;resize:vertical}
+fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 14px}
+@media(max-width:640px){fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+legend{font-weight:600;padding:0 6px}
 .wanted{display:flex;flex-wrap:wrap;gap:8px}
 .wanted span{border:1px dashed var(--line);color:var(--mute);border-radius:99px;padding:6px 12px;font-size:14px}
-input[type=search]{min-height:44px;width:min(100%,420px);padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 </style>
 </head>
 <body>
+
 <header class="mast">
-  <div class="page">
-    <div class="tag">Open</div>
-    <div>
-      <h1>EMR Wireframes</h1>
-      <p>Vendor-neutral wireframes of hospital EHR workflows. Click through them, copy them, test them head to head, and build them on any EHR.</p>
+  <div class="in">
+    <div class="brand">
+      <div class="tag">Open</div>
+      <div>
+        <h1>Build Once</h1>
+        <p>An open library of hospital workflows and wireframes, tested head to head and shared with every hospital, on any EHR.</p>
+      </div>
     </div>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#mission">Mission</a><a href="#library">Library</a><a href="#compare">Head to head</a><a href="#wireframes">Wireframes</a><a href="#contribute">Contribute</a><a href="#how">How it works</a>
+    </nav>
   </div>
 </header>
 
-<main class="page">
-  <section class="mission" aria-labelledby="mission-h">
-    <div class="panel edge-red">
-      <span class="label">Mission</span>
-      <h2 id="mission-h" class="big" style="font-size:clamp(24px,3vw,32px);margin-top:4px">Build each hospital workflow once, test it in the open, and share the best version with every hospital, on any EHR.</h2>
+<main>
+<section id="mission" class="page" aria-labelledby="mission-h">
+  <div class="panel edge-red">
+    <span class="label">Mission</span>
+    <h2 id="mission-h" class="big" style="font-size:clamp(24px,3vw,34px);margin-top:4px">Build each hospital workflow once, test it in the open, and share the best version with every hospital, on any EHR.</h2>
+  </div>
+  <div class="cols">
+    <div class="main panel">
+      <span class="label">Vision</span>
+      <p style="font-size:18px;color:var(--ink);margin-top:4px">Every hospital, large or small, starts from the best-tested version of every workflow, and no clinician has to rebuild what another hospital has already proven.</p>
     </div>
-    <div class="grid">
-      <div class="panel"><h2>The problem</h2><p>Hospitals running the same software still design admission, discharge and status-review workflows from scratch, one hospital at a time, often with paid consultants. The results are rarely compared or shared, so every hospital pays again and finds the same mistakes on its own.</p></div>
-      <div class="panel"><h2>What we do</h2><p>Publish clickable, vendor-neutral wireframes of real clinical workflows. Each screen names its owner, its target time and how it is measured, so two builds of the same task can be compared fairly.</p></div>
-      <div class="panel"><h2>Who it's for</h2><p>Hospitalists, physician advisors, nurses, case managers, pharmacists and informatics teams, and especially community and rural hospitals without large build teams.</p></div>
+    <div class="side panel">
+      <span class="label">Who it's for</span>
+      <p>Hospitalists, physician advisors, nurses, case managers, pharmacists and informatics teams, and especially community and rural hospitals without large build teams.</p>
     </div>
-    <div class="steps">
-      <div class="red"><span class="t">Test head to head</span><span class="d">Two builds of the same task, measured the same way: minutes, clicks, errors, usability.</span></div>
-      <div><span class="t">Make the winner the standard</span><span class="d">The build that wins becomes the starting point, the way evidence becomes a guideline.</span></div>
-      <div><span class="t">Keep it visible</span><span class="d">Every screen shows its steps and its numbers. What broke, and how it was fixed, is shared.</span></div>
-      <div><span class="t">Keep it open to challenge</span><span class="d">Anyone can submit a better build. A standard no one can challenge locks in its flaws.</span></div>
+  </div>
+  <div class="panel">
+    <span class="label">Values</span>
+    <div class="values" style="margin-top:10px">
+      <div><b>Patients first</b><span>A workflow is better only if it is safer or faster for the patient.</span></div>
+      <div><b>Evidence over opinion</b><span>Builds are compared on the same measures, and the numbers decide.</span></div>
+      <div><b>Open by default</b><span>Steps, measures and what went wrong are shared, not kept inside one hospital.</span></div>
+      <div><b>Vendor-neutral</b><span>No vendor screenshots or copied designs. Any hospital, on any EHR, can use the work.</span></div>
+      <div><b>Clinician-led</b><span>The people who do the work shape the workflow before it is frozen.</span></div>
+      <div><b>No patient data, ever</b><span>Sample patients are made up and labeled.</span></div>
     </div>
-  </section>
+  </div>
+  <div class="grid">
+    <div class="panel"><h2>The problem</h2><p>Hospitals running the same software still design admission, discharge and status-review workflows from scratch, one hospital at a time, often with paid consultants. The results are rarely compared or shared.</p></div>
+    <div class="panel"><h2>What we do</h2><p>Keep an open library of workflows with their steps and measures, compare builds head to head, and publish clickable wireframes anyone can copy.</p></div>
+    <div class="panel"><h2>How to take part</h2><p>Add a workflow, challenge a standard with a better build, or comment on a wireframe. Everything happens in the open, through this repository.</p></div>
+  </div>
+</section>
 
-  <h2 style="font-family:var(--serif);font-weight:600;font-size:30px;margin-top:12px">The wireframes</h2>
-  <input id="q" type="search" placeholder="Search screens" aria-label="Search screens">
-  <div id="sets" class="set"></div>
+<section id="library" class="page" aria-labelledby="lib-h">
+  <h2 id="lib-h" class="sec-h">Library</h2>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search workflows" aria-label="Search workflows">
+    <select id="fArea" aria-label="Care area"></select>
+    <select id="fVendor" aria-label="EHR vendor"></select>
+    <select id="fStatus" aria-label="Status"></select>
+    <span class="sample" id="count"></span>
+  </div>
+  <div class="lib">
+    <div class="cards" id="cards" role="list"></div>
+    <article class="detail" id="detail" aria-live="polite"></article>
+  </div>
+</section>
 
-  <section class="set" aria-labelledby="apps-h">
-    <h2 id="apps-h">Working apps</h2>
-    <div class="grid" id="apps"></div>
-  </section>
+<section id="compare" class="band" aria-labelledby="cmp-h">
+  <div class="page">
+    <h2 id="cmp-h" class="sec-h">Head to head</h2>
+    <p style="margin:0;max-width:70ch;color:var(--soft)">Compare two builds of the same task on the same measures, the way we compare treatments. On every measure but usability, lower is better.</p>
+    <div class="pick">
+      <label>Workflow A<select id="cA"></select></label>
+      <div class="vs" aria-hidden="true">vs</div>
+      <label>Workflow B<select id="cB"></select></label>
+    </div>
+    <div id="h2h" style="display:grid;gap:16px"></div>
+  </div>
+</section>
 
-  <section class="set" aria-labelledby="wanted-h">
-    <h2 id="wanted-h">Wanted next</h2>
-    <p class="sample" style="margin:0">Areas with no wireframe yet. See CONTRIBUTING.md to add one.</p>
-    <div class="wanted" id="wanted"></div>
-  </section>
+<section id="wireframes" class="page" aria-labelledby="wf-h">
+  <h2 id="wf-h" class="sec-h">Wireframes</h2>
+  <p style="margin:0;color:var(--soft)">Clickable, vendor-neutral screens. Open one, click through, copy it.</p>
+  <input id="wq" type="search" placeholder="Search screens" aria-label="Search screens" style="min-height:44px;width:min(100%,420px);padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">
+  <div id="sets" style="display:flex;flex-direction:column;gap:16px"></div>
+  <h3 style="font-size:18px;margin-top:8px">Working apps</h3>
+  <div class="grid" id="apps"></div>
+  <h3 style="font-size:18px;margin-top:8px">Wanted next</h3>
+  <div class="wanted" id="wanted"></div>
+</section>
 
-  <section class="panel note">
-    <h2>Rules for every wireframe</h2>
-    <ul>
-      <li>No patient information. Sample patients are made up and labeled.</li>
-      <li>No vendor screenshots, logos or copied screen designs.</li>
-      <li>Every screen names its owner, its target time and how it is measured.</li>
-    </ul>
-  </section>
+<section id="contribute" class="band" aria-labelledby="sub-h">
+  <div class="page">
+    <h2 id="sub-h" class="sec-h">Contribute a workflow</h2>
+    <p style="margin:0;max-width:70ch;color:var(--soft)">Fill this in and press the button. It opens a GitHub issue with your entry ready to post, so others can review it, test it and comment. You need a GitHub account with access to this repository.</p>
+    <form class="sub" id="form" novalidate>
+      <p class="panel flag full" style="margin:0"><b>No patient information.</b> Describe the steps only. You do not need to name your hospital.</p>
+      <label class="full">Workflow name<input id="s_title" type="text" maxlength="120" placeholder="Observation-to-inpatient status review"></label>
+      <label>Care area<select id="s_area"></select></label>
+      <label>EHR vendor<select id="s_vendor"></select></label>
+      <label class="full">One-line summary<input id="s_sum" type="text" maxlength="240"></label>
+      <label class="full">Steps, one per line<textarea id="s_steps"></textarea></label>
+      <fieldset>
+        <legend>Measures, if you have them</legend>
+        <label>Minutes per task<input id="s_min" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Clicks per task<input id="s_clk" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label>Errors per 100 uses<input id="s_err" type="number" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Usability score, 0–100<input id="s_sus" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+      </fieldset>
+      <label>Hospitals using it<input id="s_sites" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label>Your role<input id="s_role" type="text" maxlength="80" placeholder="Hospitalist, physician advisor"></label>
+      <div class="full row"><button class="btn primary" type="submit">Open as a GitHub issue</button><button class="btn" type="button" id="copy">Copy entry</button><span id="msg" role="status" style="font-weight:600"></span></div>
+    </form>
+  </div>
+</section>
+
+<section id="how" class="page" aria-labelledby="how-h">
+  <h2 id="how-h" class="sec-h">How it works</h2>
+  <div class="steps">
+    <div class="red"><span class="t">Test head to head</span><span class="d">Two builds of the same task, measured the same way: minutes, clicks, errors and usability.</span></div>
+    <div><span class="t">Make the winner the standard</span><span class="d">The build that wins a fair comparison becomes the starting point, the way evidence becomes a guideline.</span></div>
+    <div><span class="t">Keep it visible</span><span class="d">Every entry shows its steps and its numbers. Go-lives can post what broke and how it was fixed.</span></div>
+    <div><span class="t">Keep it open to challenge</span><span class="d">Any hospital can submit a better build. A standard no one can challenge just locks in its flaws.</span></div>
+  </div>
+</section>
 </main>
-<footer class="foot">A physician-led project. Not affiliated with any EHR vendor or hospital.</footer>
 
+<footer class="foot">Build Once is a physician-led pilot. It is not affiliated with any EHR vendor or hospital, and entries are shared by their contributors.</footer>
+
+<script src="workflows.js"></script>
 <script src="catalog.js"></script>
 <script>
 {
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const draw = () => {
-    const q = document.getElementById('q').value.trim().toLowerCase();
-    document.getElementById('sets').innerHTML = (window.CATALOG || []).map(set => {
-      const screens = set.screens.filter(s => !q || (s.title + ' ' + s.who + ' ' + set.set).toLowerCase().includes(q));
-      if (!screens.length) return '';
-      return `<section class="set"><div><h2>${esc(set.set)}</h2><p class="sample" style="margin:4px 0 0">${esc(set.area)} · ${esc(set.summary)}</p></div>
-        <div class="steps">${screens.map((s, i) => `<a href="${esc(set.folder + s.file)}"${i === 0 ? ' class="red"' : ''}><span class="n">${esc(s.file.slice(0, 2))}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(s.who)}</span></a>`).join('')}</div></section>`;
-    }).join('') || '<p class="sample">No screens match.</p>';
-  };
-  document.getElementById('apps').innerHTML = (window.APPS || []).map(a => `<div class="panel edge-blue"><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><p class="sample">Folder: <code>${esc(a.folder)}</code> · <a href="${esc(a.folder + 'RUNNING.md')}">How to run it</a></p></div>`).join('');
-  document.getElementById('wanted').innerHTML = (window.WANTED || []).map(w => `<span>${esc(w)}</span>`).join('');
-  document.getElementById('q').addEventListener('input', draw);
-  draw();
+const REPO = "https://github.com/drmanojgrg/emr-wireframes";
+const AREAS = ["Admission","Discharge","Transfer","Observation vs. inpatient status","Transitions of care","Sepsis","Medication reconciliation","Other"];
+const VENDORS = ["Epic","Oracle Health","MEDITECH","Other","Any vendor"];
+const STATUS = ["Draft","Under test","Standard of care"];
+const MEAS = [["min","Minutes per task",false," min"],["clk","Clicks per task",false,""],["err","Errors per 100 uses",false,""],["sus","Usability score",true,"/100"]];
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows = (window.WORKFLOWS || []).slice().sort((a, b) => STATUS.indexOf(b.status) - STATUS.indexOf(a.status));
+let sel = rows[0]?.id;
+
+const opts = (el, list, all) => { el.innerHTML = (all ? `<option value="">${esc(all)}</option>` : "") + list.map(x => `<option>${esc(x)}</option>`).join(""); };
+opts($("fArea"), AREAS, "All care areas"); opts($("fVendor"), VENDORS, "All vendors"); opts($("fStatus"), STATUS, "Any status");
+opts($("s_area"), AREAS); opts($("s_vendor"), VENDORS);
+
+const pill = s => `<span class="pill ${s === "Standard of care" ? "red" : s === "Under test" ? "blue" : ""}">${esc(s)}</span>`;
+const ex = r => r.example ? `<span class="pill ex">Example entry</span>` : "";
+const fmt = (v, u) => v == null ? "—" : (Number.isInteger(v) ? v : v.toFixed(1)) + u;
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), a = $("fArea").value, v = $("fVendor").value, s = $("fStatus").value;
+  return rows.filter(r => (!a || r.area === a) && (!v || r.vendor === v) && (!s || r.status === s) && (!q || (r.title + " " + r.summary + " " + r.steps.join(" ")).toLowerCase().includes(q)));
+}
+function drawList() {
+  const list = filtered();
+  $("count").textContent = list.length + (list.length === 1 ? " workflow" : " workflows");
+  $("cards").innerHTML = list.length ? list.map(r => `<button class="card" type="button" role="listitem" data-id="${esc(r.id)}" aria-current="${r.id === sel}"><h3>${esc(r.title)}</h3><div class="meta">${pill(r.status)}<span>${esc(r.area)}</span><span>· ${esc(r.vendor)}</span>${ex(r)}</div></button>`).join("") : `<div class="empty">No workflows match. Try another filter, or contribute one below.</div>`;
+}
+function drawDetail() {
+  const r = rows.find(x => x.id === sel);
+  if (!r) { $("detail").innerHTML = `<div class="empty">Pick a workflow to see its steps and measures.</div>`; return; }
+  const peers = rows.filter(x => x.area === r.area && x.id !== r.id);
+  $("detail").innerHTML = `<div class="meta">${pill(r.status)}<span>${esc(r.area)}</span><span>· ${esc(r.vendor)}</span>${ex(r)}</div>
+  <h2>${esc(r.title)}</h2><p style="margin:0;color:var(--soft)">${esc(r.summary)}</p>
+  <div class="mgrid">${MEAS.map(([k, l, , u]) => `<div class="m"><b>${fmt(r.m?.[k], u === " min" ? "" : u)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <h3 style="font-size:18px">Steps</h3><ol style="padding-left:22px">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+  <p class="sample">${r.sites ? esc(r.sites) + (r.sites === 1 ? " hospital uses this build. " : " hospitals use this build. ") : ""}${r.role ? "Shared by a " + esc(r.role) + "." : ""}${r.example ? " Example entry with illustrative numbers, not measured data." : ""}</p>
+  <div class="row">${r.wireframe ? `<a class="btn" href="${esc(r.wireframe)}">Open the wireframe</a>` : ""}${peers.length ? `<button class="btn" type="button" id="goCmp">Compare with another ${esc(r.area.toLowerCase())} build</button>` : ""}<a class="btn" href="${REPO}/issues/new?title=${encodeURIComponent("Challenge: " + r.title)}">Challenge this build</a></div>`;
+  const g = $("goCmp"); if (g) g.onclick = () => { $("cA").value = r.id; $("cB").value = peers[0].id; drawH2H(); $("compare").scrollIntoView({ behavior: "smooth" }); };
+}
+function drawPickers() {
+  const o = `<option value="">Choose a workflow</option>` + rows.map(r => `<option value="${esc(r.id)}">${esc(r.title)} (${esc(r.vendor)})</option>`).join("");
+  $("cA").innerHTML = o; $("cB").innerHTML = o;
+  const pair = rows.filter(r => r.area === "Discharge");
+  if (pair.length > 1) { $("cA").value = pair[0].id; $("cB").value = pair[1].id; }
+}
+function drawH2H() {
+  const a = rows.find(r => r.id === $("cA").value), b = rows.find(r => r.id === $("cB").value), out = $("h2h");
+  if (!a || !b) { out.innerHTML = `<div class="empty">Choose two workflows from the same care area.</div>`; return; }
+  if (a.id === b.id) { out.innerHTML = `<div class="empty">Pick two different workflows.</div>`; return; }
+  let wa = 0, wb = 0, n = 0;
+  const blocks = MEAS.map(([k, l, hi, u]) => {
+    const x = a.m?.[k], y = b.m?.[k];
+    if (x == null || y == null) return `<div><h3 style="font-size:17px">${esc(l)}</h3><p class="sample">Not measured for both builds yet.</p></div>`;
+    n++; const max = Math.max(x, y) || 1, aw = hi ? x > y : x < y, bw = hi ? y > x : y < x; if (aw) wa++; if (bw) wb++;
+    const bar = (r, v, w) => `<div class="br${w ? " win" : ""}"><span>${esc(r.title)}</span><div class="t"><div class="f" style="width:${Math.max(2, v / max * 100)}%"></div></div><span class="v">${fmt(v, u)}</span></div>`;
+    return `<div><h3 style="font-size:17px">${esc(l)} <span class="sample" style="font-weight:400">${hi ? "higher is better" : "lower is better"}</span></h3>${bar(a, x, aw)}${bar(b, y, bw)}</div>`;
+  }).join("");
+  const v = n === 0 ? "Neither build has shared measures yet." : wa === wb ? `Tied, ${wa} measures each.` : `${esc((wa > wb ? a : b).title)} wins on ${Math.max(wa, wb)} of ${n} measures.`;
+  out.innerHTML = `<div class="verdict">${v}</div>${a.area !== b.area ? `<p class="sample" style="margin:0">These builds are from different care areas, so this is only a rough guide.</p>` : ""}${blocks}${a.example || b.example ? `<p class="sample" style="margin:0">Includes example entries with illustrative numbers, not measured data.</p>` : ""}`;
+}
+function drawWireframes() {
+  const q = $("wq").value.trim().toLowerCase();
+  $("sets").innerHTML = (window.CATALOG || []).map(set => {
+    const sc = set.screens.filter(s => !q || (s.title + " " + s.who + " " + set.set).toLowerCase().includes(q));
+    if (!sc.length) return "";
+    return `<div><h3 style="font-size:20px">${esc(set.set)}</h3><p class="sample" style="margin:4px 0 10px">${esc(set.area)} · ${esc(set.summary)}</p><div class="steps">${sc.map((s, i) => `<a href="${esc(set.folder + s.file)}"${i === 0 ? ' class="red"' : ""}><span class="n">${esc(s.file.slice(0, 2))}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(s.who)}</span></a>`).join("")}</div></div>`;
+  }).join("") || `<p class="sample">No screens match.</p>`;
+}
+$("apps").innerHTML = (window.APPS || []).map(a => `<div class="panel edge-blue"><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><p class="sample">Folder: <code>${esc(a.folder)}</code> · <a href="${esc(a.folder + "RUNNING.md")}">How to run it</a></p></div>`).join("");
+$("wanted").innerHTML = (window.WANTED || []).map(w => `<span>${esc(w)}</span>`).join("");
+
+function entry() {
+  const n = id => { const v = $(id).value; return v === "" ? null : Number(v); };
+  const title = $("s_title").value.trim(), steps = $("s_steps").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (!title || !steps.length) return null;
+  return { id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40), title, area: $("s_area").value, vendor: $("s_vendor").value, status: "Draft", summary: $("s_sum").value.trim(), steps, sites: n("s_sites"), role: $("s_role").value.trim(), example: false, m: { min: n("s_min"), clk: n("s_clk"), err: n("s_err"), sus: n("s_sus") } };
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault(); const d = entry();
+  if (!d) { $("msg").textContent = "Add a name and at least one step."; return; }
+  const body = `**Summary:** ${d.summary || "(none)"}\n**Care area:** ${d.area} · **Vendor:** ${d.vendor}\n\n**Steps**\n${d.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\n**Entry for workflows.js**\n\`\`\`json\n${JSON.stringify(d, null, 2)}\n\`\`\`\n\n- [x] No patient information`;
+  const url = `${REPO}/issues/new?title=${encodeURIComponent("New workflow: " + d.title)}&body=${encodeURIComponent(body)}`;
+  const link = document.createElement("a"); link.href = url; link.target = "_blank"; link.rel = "noopener"; link.click();
+  $("msg").innerHTML = `If nothing opened, <a href="${esc(url)}" target="_blank" rel="noopener">open the issue here</a>.`;
+});
+$("copy").addEventListener("click", async () => {
+  const d = entry(); if (!d) { $("msg").textContent = "Add a name and at least one step."; return; }
+  try { await navigator.clipboard.writeText(JSON.stringify(d, null, 2)); $("msg").textContent = "Entry copied."; }
+  catch { $("msg").textContent = "Copy was blocked by the browser."; }
+});
+
+$("cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; sel = c.dataset.id; drawList(); drawDetail(); if (innerWidth < 860) $("detail").scrollIntoView({ behavior: "smooth" }); });
+["q", "fArea", "fVendor", "fStatus"].forEach(i => $(i).addEventListener("input", drawList));
+["cA", "cB"].forEach(i => $(i).addEventListener("change", drawH2H));
+$("wq").addEventListener("input", drawWireframes);
+drawList(); drawDetail(); drawPickers(); drawH2H(); drawWireframes();
 }
 </script>
 </body>

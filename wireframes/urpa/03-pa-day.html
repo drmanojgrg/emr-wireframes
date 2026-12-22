@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Physician advisor day</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 3 of 6</span><span>Physician advisor · Today</span></div>
+  <nav><a href="02-status-review.html">← Status review</a><a href="00-process-map.html">Process map</a><a href="04-peer-to-peer.html">Next: peer-to-peer →</a></nav>
+</div>
+<main class="page">
+  <div class="head"><h1>The advisor's day, in the order it matters</h1><span class="sample" data-s="notice"></span></div>
+  <div class="steps">
+    <div class="red"><span class="t">Morning</span><span class="d">Prior-night UR notes reviewed before noon. Questionable inpatient admissions first.</span><span class="m">Possible wrong status: <span data-s="urCounts.flagged"></span></span></div>
+    <div><span class="t">Late morning</span><span class="d">Continued-stay reviews: is each day still medically necessary?</span><span class="m">Due today: <span data-s="urCounts.continuedStay"></span></span></div>
+    <div><span class="t">Midday</span><span class="d">ICU and complex cases near 48 hours: diagnoses documented specifically, with CDI.</span><span class="m">With CDI</span></div>
+    <div><span class="t">Early afternoon</span><span class="d">Readmission-risk cases that need a plan before discharge.</span><span class="m">With case management</span></div>
+    <div class="red"><span class="t">Afternoon</span><span class="d">Denials, peer-to-peer calls and appeals, earliest payer deadline first.</span><span class="m">Open denials: <span id="nDen"></span></span></div>
+    <div><span class="t">End of day</span><span class="d">Open cases and pending peer-to-peers handed to the evening reviewer.</span><span class="m">Open handoffs: <span data-s="dayMetrics.openHandoffs"></span></span></div>
+  </div>
+  <div class="cols">
+    <div class="main panel list" id="due"><h2>Due next</h2></div>
+    <aside class="side panel"><h2>Design rules</h2><ul><li>One list for the whole day, sorted by what can still change the outcome.</li><li>Every item opens the case with the reason it is on the list.</li><li>Nothing is closed without a note.</li></ul></aside>
+  </div>
+</main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  const open = S.denials.filter(d => !d.outcome);
+  document.getElementById('nDen').textContent = open.length;
+  const items = [
+    ...S.urWorklist.filter(r => r.level === 'red').map(r => ({ what: `${S.pt(r.p).bed} · ${r.flag}`, when: 'Before noon', href: '02-status-review.html' })),
+    ...open.map(d => ({ what: `${S.pt(d.p).bed} · ${d.type}`, when: d.deadline, href: '04-peer-to-peer.html' }))
+  ];
+  document.getElementById('due').insertAdjacentHTML('beforeend', items.map(i => `<div><a href="${i.href}">${e(i.what)}</a><span class="sample">${e(i.when)}</span></div>`).join(''));
+}
+</script>
+</body>
+</html>

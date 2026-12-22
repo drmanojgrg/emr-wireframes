@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Status review</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 2 of 6</span><span>Status review · <span data-s="patients.chestpain.bed"></span> · Sample patient</span></div>
+  <nav><a href="01-morning-review.html">← Morning review</a><a href="00-process-map.html">Process map</a><a href="03-pa-day.html">Next: advisor day →</a></nav>
+</div>
+<main class="page">
+  <div class="cols">
+    <div class="main">
+      <h1><span data-s="patients.chestpain.dx"></span>: inpatient or observation?</h1>
+      <div class="grid">
+        <div class="panel"><span class="label">Current status</span><span data-s="patients.chestpain.status"></span>, ordered <span data-s="patients.chestpain.admitted"></span></div>
+        <div class="panel"><span class="label">Payer</span><span data-s="patients.chestpain.payer"></span></div>
+        <div class="panel"><span class="label">Hospital day</span>1</div>
+      </div>
+      <div class="panel"><h2>What the chart shows</h2><ul id="chart"></ul></div>
+      <div class="panel"><h2>Side by side</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="panel" style="background:var(--bg)"><span class="label">Expected stay</span>Under two midnights</div>
+          <div class="panel" style="background:var(--bg)"><span class="label">Reason for hospital care</span>Rule out heart attack, stress test</div>
+          <div class="panel" style="background:var(--bg)"><span class="label">Screening criteria</span>Not met for inpatient</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Advisor recommendation</h2>
+        <div class="row" style="margin-top:10px" id="rec">
+          <button class="btn" type="button">Keep inpatient</button>
+          <button class="btn on" type="button">Change to observation</button>
+          <button class="btn" type="button">Talk to the attending first</button>
+        </div>
+        <label for="note" style="display:block;margin-top:12px"><span class="label">Note to the chart</span></label>
+        <textarea id="note" rows="3">Expected stay under two midnights; plan is stress test and discharge if normal. Recommend observation. Discussed with attending.</textarea>
+      </div>
+      <div class="row"><a class="btn primary" href="03-pa-day.html">Send recommendation</a></div>
+    </div>
+    <aside class="side">
+      <div class="panel flag"><h2>Before changing inpatient to observation</h2><ul><li>Patient still in the hospital</li><li>Attending agrees, documented</li><li>Utilization review committee physician concurs</li><li>Patient told in writing</li></ul></div>
+      <div class="panel"><h2>Design rules</h2><ul><li>The attending decides; the advisor recommends.</li><li>One note goes to the chart, case management and billing.</li></ul></div>
+    </aside>
+  </div>
+</main>
+<script>
+{
+  document.getElementById('chart').innerHTML = SAMPLE.pt('chestpain').chart.map(x => `<li>${SAMPLE.esc(x)}</li>`).join('');
+  const b = [...document.querySelectorAll('#rec .btn')];
+  b.forEach(x => x.addEventListener('click', () => b.forEach(y => y.classList.toggle('on', y === x))));
+}
+</script>
+</body>
+</html>

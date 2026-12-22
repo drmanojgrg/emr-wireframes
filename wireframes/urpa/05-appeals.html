@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Appeals</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../kit/wireframe.css">
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="where"><span class="step">Step 5 of 6</span><span>Appeals tracker</span></div>
+  <nav><a href="04-peer-to-peer.html">← Peer-to-peer</a><a href="00-process-map.html">Process map</a><a href="06-handoff-metrics.html">Next: handoff and metrics →</a></nav>
+</div>
+<main class="page">
+  <div class="head"><h1>Every written appeal, tracked to a final answer</h1><span class="sample" data-s="notice"></span></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Bed</th><th scope="col">Diagnosis</th><th scope="col">Payer</th><th scope="col">Stage</th><th scope="col">Sent</th><th scope="col">Payer answer due</th><th scope="col">Days at stake</th><th scope="col">Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="cols">
+    <div class="main panel">
+      <h2>Appeal letter outline</h2>
+      <ol style="color:var(--soft);padding-left:20px"><li>Patient, dates of stay, denial reference</li><li>Why hospital care was needed, in the attending's words</li><li>Criteria met, with chart citations</li><li>What would have happened at a lower level of care</li><li>Request: the specific days or status to approve</li></ol>
+    </div>
+    <aside class="side panel"><h2>Measure</h2><p>Appeals won, days recovered, and appeals sent before the payer deadline.</p></aside>
+  </div>
+</main>
+<script>
+{
+  const S = SAMPLE, e = S.esc;
+  document.getElementById('rows').innerHTML = S.appeals.map(a => {
+    const p = S.pt(a.p), lvl = /overturn|won/i.test(a.status) ? 'blue' : /draft/i.test(a.status) ? 'red' : '';
+    return `<tr><th scope="row">${e(p.bed)}</th><td>${e(p.dx)}</td><td>${e(p.payer)}</td><td>${e(a.stage)}</td><td>${e(a.sent || '—')}</td><td>${e(a.due)}</td><td>${e(a.amountDays)}</td><td><span class="pill ${lvl}">${e(a.status)}</span></td></tr>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

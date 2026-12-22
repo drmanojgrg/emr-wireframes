@@ -7,6 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <!-- Copy this file into wireframes/<your-workflow>/. The path below then works as is. -->
 <link rel="stylesheet" href="../../kit/wireframe.css">
+<!-- Sample data: the one shared source. Show a value with <span data-s="patients.pna.bed"></span> -->
+<script src="../../data/sample-data.js"></script>
+<script src="../../kit/sample.js"></script>
 </head>
 <body>
 <div class="top">
@@ -17,11 +20,11 @@
   <div class="cols">
     <div class="main">
       <h1>Say what this screen does, in a sentence</h1>
-      <p class="sample" style="margin:0">Sample patient, not real data</p>
+      <p class="sample" style="margin:0" data-s="notice"></p>
 
       <div class="grid">
-        <div class="panel"><span class="label">Field name</span>Value</div>
-        <div class="panel"><span class="label">Field name</span>Value</div>
+        <div class="panel"><span class="label">Bed</span><span data-s="patients.pna.bed"></span></div>
+        <div class="panel"><span class="label">Diagnosis</span><span data-s="patients.pna.dx"></span></div>
         <div class="panel"><span class="label">Field name</span>Value</div>
       </div>
 
