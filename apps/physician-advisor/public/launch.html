@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UR-PA SMART Launch</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">🏥 UR-PA SMART on FHIR</div>
+        <h1>Launching Application...</h1>
+        <div class="spinner"></div>
+        <p>Connecting to Epic EMR and initializing SMART on FHIR context...</p>
+        <div id="error" class="error" style="display: none;">
+            <h3>Launch Error</h3>
+            <p id="error-message"></p>
+        </div>
+    </div>
+
+    <script>
+        // SMART on FHIR Launch Script
+        (function () {
+            try {
+                // Get launch parameters from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const iss = urlParams.get('iss');
+                const launch = urlParams.get('launch');
+
+                if (!iss || !launch) {
+                    throw new Error('Missing required SMART launch parameters (iss or launch)');
+                }
+
+                console.log('SMART Launch initiated:', { iss, launch });
+
+                // Store launch parameters for the app
+                sessionStorage.setItem('smart_iss', iss);
+                sessionStorage.setItem('smart_launch', launch);
+
+                // Redirect to the main application with launch context
+                const appUrl = new URL('/smart', window.location.origin);
+                appUrl.searchParams.set('iss', iss);
+                appUrl.searchParams.set('launch', launch);
+
+                setTimeout(() => {
+                    window.location.href = appUrl.toString();
+                }, 1500);
+
+            } catch (error) {
+                console.error('SMART Launch Error:', error);
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error-message').textContent = error.message;
+
+                // Fallback: redirect to app in demo mode after 5 seconds
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 5000);
+            }
+        })();
+    </script>
+</body>
+
+</html>

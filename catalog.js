@@ -19,6 +19,15 @@ window.CATALOG = [
   }
 ];
 
+// Working apps kept in this repository. They run on their own (see each RUNNING.md).
+window.APPS = [
+  {
+    title: "Physician advisor app (original UR/PA)",
+    folder: "apps/physician-advisor/",
+    summary: "The first UR/PA physician advisor app: worklist, status reviews, peer-to-peer log, appeals and revenue-cycle dashboards, on sample data. Runs as a Next.js app; see RUNNING.md."
+  }
+];
+
 // Areas we plan to cover next. Shown on the home page as open slots.
 window.WANTED = [
   "Observation unit flow",

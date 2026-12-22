@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "anthropic.claude-vscode",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "GitHub.copilot"
+  ]
+}

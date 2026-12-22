@@ -54,6 +54,11 @@ input[type=search]{min-height:44px;width:min(100%,420px);padding:0 14px;border-r
   <input id="q" type="search" placeholder="Search screens" aria-label="Search screens">
   <div id="sets" class="set"></div>
 
+  <section class="set" aria-labelledby="apps-h">
+    <h2 id="apps-h">Working apps</h2>
+    <div class="grid" id="apps"></div>
+  </section>
+
   <section class="set" aria-labelledby="wanted-h">
     <h2 id="wanted-h">Wanted next</h2>
     <p class="sample" style="margin:0">Areas with no wireframe yet. See CONTRIBUTING.md to add one.</p>
@@ -84,6 +89,7 @@ input[type=search]{min-height:44px;width:min(100%,420px);padding:0 14px;border-r
         <div class="steps">${screens.map((s, i) => `<a href="${esc(set.folder + s.file)}"${i === 0 ? ' class="red"' : ''}><span class="n">${esc(s.file.slice(0, 2))}</span><span class="t">${esc(s.title)}</span><span class="m">${esc(s.who)}</span></a>`).join('')}</div></section>`;
     }).join('') || '<p class="sample">No screens match.</p>';
   };
+  document.getElementById('apps').innerHTML = (window.APPS || []).map(a => `<div class="panel edge-blue"><h2>${esc(a.title)}</h2><p>${esc(a.summary)}</p><p class="sample">Folder: <code>${esc(a.folder)}</code> · <a href="${esc(a.folder + 'RUNNING.md')}">How to run it</a></p></div>`).join('');
   document.getElementById('wanted').innerHTML = (window.WANTED || []).map(w => `<span>${esc(w)}</span>`).join('');
   document.getElementById('q').addEventListener('input', draw);
   draw();

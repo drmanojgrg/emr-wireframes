@@ -33,6 +33,12 @@ Part of the **Build Once** project.
 
 More workflows are listed as "Wanted next" on the home page.
 
+### Working apps
+
+| App | Folder | Notes |
+| --- | --- | --- |
+| Physician advisor app (original UR/PA) | `apps/physician-advisor/` | The original UR/PA app from `kent-hospital-urpa` at commit `c2fa05f` (Nov 11, 2025). Next.js; needs Firebase keys to run. See `apps/physician-advisor/RUNNING.md`. |
+
 ## View it
 
 - **On your computer:** download the repository and open `index.html` in a browser. No build step and no server needed.
