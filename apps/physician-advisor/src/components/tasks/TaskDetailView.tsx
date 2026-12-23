@@ -9,6 +9,7 @@ import { PADecisionSnapshot } from '@/components/patient/PADecisionSnapshot';
 import { ProviderLiabilityLetter } from '@/components/provider/ProviderLiabilityLetter';
 import { PANotesEditor } from '@/components/tasks/PANotesEditor';
 import { getRealisticPatient } from '@/utils/clinicalMockData';
+import { comprehensiveHospitalData } from '@/utils/comprehensiveHospitalData';
 
 interface TaskDetailViewProps {
   task: Task;
@@ -39,7 +40,15 @@ export function TaskDetailView({ task, onBack, onTaskUpdate }: TaskDetailViewPro
   const [p2pMedicalDirector, setP2pMedicalDirector] = useState('');
   const [partialDenialDays, setPartialDenialDays] = useState('');
 
-  const mockPatient = getRealisticPatient(currentTask.patientFin);
+  // Same patient the work queue shows for this task; the short scenario list is only a fallback.
+  const mockPatient =
+    comprehensiveHospitalData.patients.find(p => p.fin === currentTask.patientFin) ??
+    getRealisticPatient(currentTask.patientFin);
+  const primaryDiagnosis =
+    mockPatient.diagnoses.find(d => d.isPrimary)?.description ?? mockPatient.diagnoses[0]?.description;
+  const clinicalCriteria: ClinicalCriteria = primaryDiagnosis
+    ? { ...mockClinicalCriteria, diagnosis: primaryDiagnosis }
+    : mockClinicalCriteria;
 
   const getOutcomeOptions = () => {
     switch (currentTask.taskType) {
@@ -189,7 +198,7 @@ export function TaskDetailView({ task, onBack, onTaskUpdate }: TaskDetailViewPro
           {/* Main Task Form */}
           <div className="lg:col-span-2 space-y-6">
             {/* Patient Snapshot */}
-            <PatientSnapshot patient={mockPatient} clinicalCriteria={mockClinicalCriteria} />
+            <PatientSnapshot patient={mockPatient} clinicalCriteria={clinicalCriteria} />
 
             {/* PA Decision Snapshot - Only show for relevant task types */}
             {(['STATUS_DENIAL_REVIEW', 'RETROSPECTIVE_DENIAL_REVIEW', 'LEVEL_OF_CARE_REVIEW', 'PROVIDER_LIABILITY_REVIEW'].includes(currentTask.taskType)) && (
